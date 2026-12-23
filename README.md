@@ -8,7 +8,7 @@
 
 | Environment | Details |
 | --- | --- |
-| Version | `6.34.0-py312-r2` |
+| Version | `6.34.0-py312-r3` |
 | Platform | Ubuntu 24.04 · x86-64 · CPU |
 | Runtime | Python 3.12 · Gradio 6.34.0 (`/opt/gradio`) |
 | Demo file | `/opt/gradio/demo.py` |

@@ -4,37 +4,39 @@
 
 <h1 align="center">NoctNode Gradio</h1>
 
-<p align="center">Turn a Python function into a private web app. Start with a working text counter and adapt it to your own inputs.</p>
+<p align="center">Turn a Python function into an interactive web demo on CPU, starting from the bundled text counter.</p>
 
 | Environment | Details |
 | --- | --- |
-| Version | `6.34.0-py312-r1` |
+| Version | `6.34.0-py312-r2` |
 | Platform | Ubuntu 24.04 · x86-64 · CPU |
-| Tools | Python 3.12 · Gradio 6.34.0 |
-| Example | `/opt/gradio/demo.py` |
+| Runtime | Python 3.12 · Gradio 6.34.0 (`/opt/gradio`) |
+| Demo file | `/opt/gradio/demo.py` |
+| Utilities | Git, `curl`, `wget`, Vim, nano, `tmux`, `jq`, `htop`, `unzip` |
 
-Choose a **CPU** plan. Under **Preinstalled environment**, select **Gradio** and check the version above. Open the web terminal or connect over SSH when the instance is running.
+This template runs on CPU and does not include model weights or GPU frameworks.
 
-## Run your own copy of the example
+Choose a **CPU** plan. Under **Preinstalled environment**, select **Gradio** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
 
-The demo runs locally on CPU. No model, download or API key is needed. Run these commands once to make a working copy.
+## Run an editable copy of the demo
+
+The example runs locally on CPU with no downloads or API keys.
 
 ```bash
 cd /home/work
-source /opt/gradio/bin/activate
 cp -n /opt/gradio/demo.py demo.py
-python demo.py
+/opt/gradio/bin/python /home/work/demo.py
 ```
 
 ## Open the app on your computer
 
-Keep the service running. In a separate **local** terminal, copy the SSH command from the instance details and insert `-N -L 127.0.0.1:7860:127.0.0.1:7860` immediately after `ssh`. Keep the original login, host and SSH port. Leave that terminal open and visit `127.0.0.1:7860` in your browser.
+Keep the server running. Open a new terminal on **your own computer**, copy the instance's SSH command, insert `-N -L 127.0.0.1:7860:127.0.0.1:7860` right after `ssh`, and keep the login user, host, and port unchanged. Leave that terminal open and open `127.0.0.1:7860` in your browser.
 
-Enter `Hello` and click **Submit**. The results are **5** characters and **1** line. Try adding a new line and submitting again.
+Type `Hello` and click **Submit**. Expect **5** characters and **1** line. Add a second line and submit again to verify updates.
 
-## Adapt the app
+## Edit the logic
 
-Stop the service with **Ctrl+C**. Edit `/home/work/demo.py` and replace `summarize` with the following function to exclude spaces from the count. Run `python demo.py` again in the same terminal.
+Press **Ctrl+C** to stop the app, edit `/home/work/demo.py` with `nano` or `vim`, and replace `summarize` with the version below so spaces are ignored. Restart with `/opt/gradio/bin/python /home/work/demo.py`.
 
 ```python
 def summarize(text):
@@ -43,8 +45,8 @@ def summarize(text):
 
 ## Troubleshooting
 
-**Missing Gradio after reconnecting?** Run `/opt/gradio/bin/python /home/work/demo.py`.
+**Need additional Python dependencies?** Create a virtual environment in your project folder under `/home/work` (`python -m venv .venv && source .venv/bin/activate`) and install packages including `gradio` with `python -m pip install`.
 
-**Port already in use?** Stop the earlier copy before restarting. The example keeps public sharing off. Only forward the port to your own computer.
+**Port already in use?** Stop the previous demo process first. Public share links stay disabled by default; forward port `7860` over SSH instead.
 
-> Keep your files in `/home/work` and back them up outside the instance before destroying it. Closing a terminal does not stop billing for a running instance.
+> Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.

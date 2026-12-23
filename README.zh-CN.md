@@ -8,22 +8,24 @@
 
 | 环境 | 说明 |
 | --- | --- |
-| 镜像版本 | `6.34.0-py312-r1` |
+| 镜像版本 | `6.34.0-py312-r2` |
 | 运行平台 | Ubuntu 24.04 · x86-64 · CPU |
-| 开发环境 | Python 3.12 · Gradio 6.34.0 |
+| 运行时 | Python 3.12 · Gradio 6.34.0（`/opt/gradio`） |
 | 示例文件 | `/opt/gradio/demo.py` |
+| 常用工具 | Git、`curl`、`wget`、Vim、nano、`tmux`、`jq`、`htop`、`unzip` |
+
+该模板运行在 CPU 上，不含模型权重或 GPU 推理框架。
 
 创建实例时选择 **CPU** 套餐，在「预装环境与应用」中选择 **Gradio**，核对上表中的版本。实例运行后，打开网页终端或通过 SSH 登录。
 
 ## 运行示例副本
 
-示例在 CPU 上本地运行，无需下载模型或提供密钥。首次运行以下命令，在数据盘创建副本。
+示例在 CPU 上本地运行，无需下载模型或提供密钥。
 
 ```bash
 cd /home/work
-source /opt/gradio/bin/activate
 cp -n /opt/gradio/demo.py demo.py
-python demo.py
+/opt/gradio/bin/python /home/work/demo.py
 ```
 
 ## 在自己的电脑上打开页面
@@ -34,7 +36,7 @@ python demo.py
 
 ## 修改应用
 
-按 **Ctrl+C** 停止服务。编辑 `/home/work/demo.py`，把 `summarize` 改成下面的函数，在同一终端重新运行 `python demo.py`，统计时就会忽略空格。
+按 **Ctrl+C** 停止服务。用 `nano` 或 `vim` 编辑 `/home/work/demo.py`，把 `summarize` 改成下面的函数，再执行 `/opt/gradio/bin/python /home/work/demo.py` 重启，统计时就会忽略空格。
 
 ```python
 def summarize(text):
@@ -43,8 +45,8 @@ def summarize(text):
 
 ## 常见问题
 
-**重新登录后提示找不到 Gradio？** 运行 `/opt/gradio/bin/python /home/work/demo.py`。
+**需要为应用安装额外 Python 依赖？** 在 `/home/work` 下的项目目录创建虚拟环境（`python -m venv .venv && source .venv/bin/activate`），再用 `python -m pip install` 安装 `gradio` 及所需依赖。
 
-**提示端口被占用？** 先停止上一个示例再启动。示例默认关闭公开分享，只需将端口转发到自己的电脑。
+**提示端口被占用？** 先停止上一个示例再启动。示例默认关闭公开分享，只需将 `7860` 端口通过 SSH 转发到自己的电脑。
 
 > 请将文件保存在 `/home/work`，销毁实例前先备份到实例外。关闭终端后，运行中的实例仍会计费。
